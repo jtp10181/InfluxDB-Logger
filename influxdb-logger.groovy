@@ -870,6 +870,8 @@ private String encodeDeviceEvent(evt) {
         }
     }
 
+    String type = evt.type
+
     // Build the data string to send to InfluxDB:
     //  Format: <measurement>[,<tag_name>=<tag_value>] field=<field_value>
     //    If value is an integer, it must have a trailing "i"
@@ -888,6 +890,9 @@ private String encodeDeviceEvent(evt) {
     // Add the unit and value(s)
     if (unit) {
         data += ",unit=${unit}"
+    }
+    if (type) {
+        data += ",type=${type}"
     }
     if (value ==~ /^value.*/) {
         // Assignment has already been done above (e.g. threeAxis)
